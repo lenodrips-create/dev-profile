@@ -910,7 +910,9 @@ export default function KeycapOrb({
   // Colours and motion are read every frame, so changing them never rebuilds
   // the GL state. Only the keys and the ring count change the geometry.
   const tuning = React.useRef({ palette, background, glow, scale, autoRotate, speed, reflection, ripple, reduced, onKeyPress })
-  tuning.current = { palette, background, glow, scale, autoRotate, speed, reflection, ripple, reduced, onKeyPress }
+  React.useLayoutEffect(() => {
+    tuning.current = { palette, background, glow, scale, autoRotate, speed, reflection, ripple, reduced, onKeyPress }
+  })
 
   const layoutSig = React.useMemo(
     () => Math.round(clamp(rings, 5, 15)) + "|" + JSON.stringify(keys ?? []),
@@ -1063,8 +1065,8 @@ export default function KeycapOrb({
       }
     }
 
-    let u: Record<string, WebGLUniformLocation | null> = {}
-    let ub: Record<string, WebGLUniformLocation | null> = {}
+    const u: Record<string, WebGLUniformLocation | null> = {}
+    const ub: Record<string, WebGLUniformLocation | null> = {}
     let capVao = { vao: null as WebGLVertexArrayObject | null, count: 0 }
     let stemVao = { vao: null as WebGLVertexArrayObject | null, count: 0 }
     let coreVao = { vao: null as WebGLVertexArrayObject | null, count: 0 }
@@ -1560,7 +1562,10 @@ export default function KeycapOrb({
       resize()
       raf = requestAnimationFrame(frame)
     } catch {
-      if (!disposed) setFailed(true)
+      // Deferred so the fallback state is set from a callback, not the effect body.
+      queueMicrotask(() => {
+        if (!disposed) setFailed(true)
+      })
     }
 
     return () => {
