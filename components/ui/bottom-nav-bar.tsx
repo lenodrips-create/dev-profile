@@ -3,6 +3,7 @@
 import { useState } from "react";
 
 import { motion } from "framer-motion";
+import { usePathname, useRouter } from "next/navigation";
 import {
   Home,
   LineChart,
@@ -14,9 +15,9 @@ import {
 
 import { cn } from "@/lib/utils";
 
-const navItems = [
-  { label: "Home", icon: Home },
-  { label: "Portfolio", icon: LineChart },
+const navItems: { label: string; icon: typeof Home; href?: string }[] = [
+  { label: "Home", icon: Home, href: "/" },
+  { label: "Bio", icon: LineChart, href: "/bio" },
   { label: "Transactions", icon: CreditCard },
   { label: "Messages", icon: MessageCircle },
   { label: "Rewards", icon: Trophy },
@@ -36,7 +37,11 @@ export function BottomNavBar({
   defaultIndex = 0,
   stickyBottom = false,
 }: BottomNavBarProps) {
-  const [activeIndex, setActiveIndex] = useState(defaultIndex);
+  const [selectedIndex, setActiveIndex] = useState(defaultIndex);
+  const router = useRouter();
+  const pathname = (usePathname() ?? "/").replace(/(.)\/$/, "$1");
+  const routeIndex = navItems.findIndex((item) => item.href === pathname);
+  const activeIndex = routeIndex >= 0 ? routeIndex : selectedIndex;
 
   return (
     <motion.nav
@@ -66,7 +71,10 @@ export function BottomNavBar({
                 : "bg-transparent text-muted-foreground dark:text-muted-foreground hover:bg-muted dark:hover:bg-muted",
               "focus:outline-none focus-visible:ring-0",
             )}
-            onClick={() => setActiveIndex(idx)}
+            onClick={() => {
+              setActiveIndex(idx);
+              if (item.href && item.href !== pathname) router.push(item.href);
+            }}
             aria-label={item.label}
             type="button"
           >
