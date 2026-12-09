@@ -8,13 +8,25 @@ export default function Home() {
   return (
     <main className="relative">
       <DemoCustom />
-      <h1
-        className={
-          anton.className +
-          " pointer-events-none absolute inset-x-0 bottom-6 text-center text-[clamp(3rem,11vw,10rem)] leading-none tracking-tight text-[#f1e4d3] uppercase drop-shadow-[0_4px_30px_rgba(255,90,31,0.45)]"
-        }
-      >
-        Lenno Helman
+      {/* SVG so the name stretches edge to edge at any screen width. */}
+      <h1 className="pointer-events-none absolute inset-x-0 bottom-4 px-[2vw]">
+        <span className="sr-only">Lennon Helman</span>
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 1000 150"
+          className={anton.className + " block w-full drop-shadow-[0_4px_30px_rgba(255,90,31,0.45)]"}
+        >
+          <text
+            x="0"
+            y="142"
+            fontSize="176"
+            textLength="1000"
+            lengthAdjust="spacingAndGlyphs"
+            fill="#f1e4d3"
+          >
+            LENNON HELMAN
+          </text>
+        </svg>
       </h1>
     </main>
   )
