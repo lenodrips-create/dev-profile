@@ -19,7 +19,7 @@ const navItems: { label: string; icon: typeof Home; href?: string }[] = [
   { label: "Home", icon: Home, href: "/" },
   { label: "Bio", icon: LineChart, href: "/bio" },
   { label: "Projects", icon: CreditCard, href: "/projects" },
-  { label: "Messages", icon: MessageCircle },
+  { label: "Contact", icon: MessageCircle, href: "/contact" },
   { label: "Rewards", icon: Trophy },
   { label: "Profile", icon: User },
 ];
