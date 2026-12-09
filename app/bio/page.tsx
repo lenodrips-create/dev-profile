@@ -76,74 +76,9 @@ const chapters: { key: string; title: string; body: string[] }[] = [
 
 export default function BioPage() {
   return (
-    <main className="relative min-h-svh overflow-hidden bg-[#070302] text-[#e6d8c6]">
-      {/* The floor glow and halo from the orb scene. */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-0"
-        style={{
-          background:
-            "radial-gradient(70% 45% at 60% 110%, rgba(255,90,31,0.5) 0%, rgba(255,90,31,0.1) 45%, transparent 70%), radial-gradient(40% 30% at 50% 0%, rgba(255,90,31,0.1) 0%, transparent 70%)",
-        }}
-      />
-
-      {/* The spider walks on the biography below, looping through it. */}
-      <section aria-label="Spider animation" className="relative h-[78svh] min-h-[520px] w-full">
-        <SpiderCrawler
-          autopilot
-          captureScroll={false}
-          sections={chapters.map((c) => ({ title: c.title, items: c.body }))}
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#070302] to-transparent"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#070302] to-transparent"
-        />
-        <p className="pointer-events-none absolute inset-x-0 bottom-6 text-center font-mono text-xs tracking-[0.25em] text-[#86776a] uppercase">
-          Move your cursor · click to spark · scroll for the story
-        </p>
-      </section>
-
-      <div className="relative mx-auto max-w-3xl px-6 pt-16 pb-40">
-        <header className="mb-20">
-          <p className="mb-3 font-mono text-xs tracking-[0.3em] text-[#ff7a3d] uppercase">
-            Biography
-          </p>
-          <h1 className="text-4xl font-semibold tracking-tight text-white sm:text-6xl">
-            Built one keystroke at a time.
-          </h1>
-          <p className="mt-6 max-w-2xl text-lg leading-8 text-[#b3a493]">
-            I&apos;m a developer who cares about the part of software people actually touch — interfaces that feel
-            fast, clear and a little bit playful. This is the long version of how I got here, what I believe about
-            the craft, and where I&apos;m headed next.
-          </p>
-        </header>
-
-        <div className="space-y-20">
-          {chapters.map((c) => (
-            <section key={c.key} aria-labelledby={"chapter-" + c.key}>
-              <div className="mb-6 flex items-center gap-4">
-                <span className="font-mono text-sm font-bold text-[#ff7a3d]">{c.key}</span>
-                <h2 id={"chapter-" + c.key} className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">
-                  {c.title}
-                </h2>
-              </div>
-              <div className="space-y-5 border-l border-white/10 pl-6 text-base leading-8 sm:ml-6">
-                {c.body.map((p, i) => (
-                  <p key={i}>{p}</p>
-                ))}
-              </div>
-            </section>
-          ))}
-        </div>
-
-        <footer className="mt-24 flex items-center gap-3 font-mono text-xs text-[#86776a]">
-          Thanks for reading.
-        </footer>
-      </div>
+    <main className="h-svh w-full overflow-hidden bg-[#070302]">
+      <h1 className="sr-only">Biography</h1>
+      <SpiderCrawler autopilot sections={chapters.map((c) => ({ title: c.title, items: c.body }))} />
     </main>
   )
 }

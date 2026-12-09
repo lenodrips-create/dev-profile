@@ -346,7 +346,9 @@ export const SpiderCrawler: React.FC<SpiderCrawlerProps> = ({
     }
 
     let stageScale = 1;
-    const DPR = Math.min(window.devicePixelRatio || 1, 2);
+    // N64-style low internal resolution: the effect canvases render at 1x even
+    // on retina screens. The words are real DOM text, so they stay sharp.
+    const DPR = 1;
     let renderScale = 1;
 
     function measure() {
@@ -399,7 +401,8 @@ export const SpiderCrawler: React.FC<SpiderCrawlerProps> = ({
     const renderer = new THREE.WebGLRenderer({
       canvas: glCanvas,
       alpha: true,
-      antialias: true,
+      antialias: false,
+      powerPreference: "high-performance",
     });
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.setClearColor(0, 0);
@@ -810,26 +813,63 @@ export const SpiderCrawler: React.FC<SpiderCrawlerProps> = ({
         if (k.g <= 0.01) {
           k.g = 0;
           k.el.style.color = "";
+          (k.el as HTMLElement & { _step?: number })._step = undefined;
           glowing.delete(k);
           continue;
         }
-        const w = Math.round(lerp(185, 255, k.g));
-        k.el.style.color = `rgb(255,${w},${Math.round(w * 0.8)})`;
+        const step = Math.round(k.g * 6);
+        const el = k.el as HTMLElement & { _step?: number };
+        if (el._step !== step) {
+          el._step = step;
+          const w = Math.round(lerp(185, 255, step / 6));
+          el.style.color = `rgb(255,${w},${Math.round(w * 0.8)})`;
+        }
       }
     }
 
+    // A soft glow baked once into a small sprite, then stretched over each
+    // lit word: one drawImage instead of a live blur per word per frame.
+    const SPR_W = 64;
+    const SPR_H = 20;
+    const SPR_PAD = 22;
+    const glowSprite = document.createElement("canvas");
+    glowSprite.width = SPR_W + SPR_PAD * 2;
+    glowSprite.height = SPR_H + SPR_PAD * 2;
+    const spriteCtx = glowSprite.getContext("2d")!;
+    let spriteKey = "";
+    function bakeGlow(rgb: number[]) {
+      // Quantise the colour so the sprite is rebuilt a handful of times per
+      // palette change, not every frame.
+      const q = rgb.map((v) => v & 0xf0);
+      const key = q.join(",");
+      if (key === spriteKey) return;
+      spriteKey = key;
+      spriteCtx.clearRect(0, 0, glowSprite.width, glowSprite.height);
+      spriteCtx.shadowColor = `rgba(${key},0.95)`;
+      spriteCtx.shadowBlur = 18;
+      spriteCtx.fillStyle = `rgba(${key},0.35)`;
+      spriteCtx.fillRect(SPR_PAD, SPR_PAD, SPR_W, SPR_H);
+    }
+
     function drawGlows(ctx: CanvasRenderingContext2D, curScroll: number) {
+      bakeGlow(glowRGB);
       ctx.save();
       ctx.globalCompositeOperation = "lighter";
+      ctx.fillStyle = `rgb(${glowRGB})`;
       for (const k of glowing) {
         const y = k.y - curScroll;
         if (y < -20 || y > CFG.VIEW_H + 10) continue;
-        ctx.shadowColor = `rgba(${glowRGB},${0.9 * k.g})`;
-        ctx.shadowBlur = 10 + 16 * k.g + 10 * k.flash;
-        ctx.fillStyle = `rgba(${glowRGB},${0.1 * k.g + 0.22 * k.flash})`;
-        ctx.fillRect(k.x - 2, y + 1, k.w + 4, k.h - 2);
-        ctx.shadowBlur = 0;
-        ctx.fillStyle = `rgba(${glowRGB},${0.9 * k.g})`;
+        const sx = (k.w + 4) / SPR_W;
+        const sy = (k.h - 2) / SPR_H;
+        ctx.globalAlpha = Math.min(1, 0.75 * k.g + 0.6 * k.flash);
+        ctx.drawImage(
+          glowSprite,
+          k.x - 2 - SPR_PAD * sx,
+          y + 1 - SPR_PAD * sy,
+          glowSprite.width * sx,
+          glowSprite.height * sy
+        );
+        ctx.globalAlpha = 0.9 * k.g;
         ctx.fillRect(k.x, y + k.h - 2, k.w, 1.5);
       }
       ctx.restore();
@@ -1020,8 +1060,19 @@ export const SpiderCrawler: React.FC<SpiderCrawlerProps> = ({
     let last = performance.now();
     let animFrameId = 0;
     const EDGE_MAX = 850;
+    let onScreen = true;
+    const io = new IntersectionObserver((entries) => {
+      onScreen = entries.some((e) => e.isIntersecting);
+      if (onScreen && !animFrameId) {
+        last = performance.now();
+        animFrameId = requestAnimationFrame(frame);
+      }
+    });
+    io.observe(root);
 
     function frame(now: number) {
+      animFrameId = 0;
+      if (!onScreen) return;
       const dt = Math.min(0.05, Math.max(0.001, (now - last) / 1000));
       last = now;
       rt += dt;
@@ -1089,8 +1140,11 @@ export const SpiderCrawler: React.FC<SpiderCrawlerProps> = ({
       ) => {
         for (let d = 0; d < 3; d++) {
           const o = (d - 1) * 0.75;
-          linePos.set([ax, ay + o, 0, bx, by + o, 0], vi * 6);
-          lineCol.set([r, g, b, r, g, b], vi * 6);
+          const j = vi * 6;
+          linePos[j] = ax; linePos[j + 1] = ay + o; linePos[j + 2] = 0;
+          linePos[j + 3] = bx; linePos[j + 4] = by + o; linePos[j + 5] = 0;
+          lineCol[j] = r; lineCol[j + 1] = g; lineCol[j + 2] = b;
+          lineCol[j + 3] = r; lineCol[j + 4] = g; lineCol[j + 5] = b;
           vi++;
         }
       };
@@ -1165,6 +1219,7 @@ export const SpiderCrawler: React.FC<SpiderCrawlerProps> = ({
     return () => {
       cancelAnimationFrame(animFrameId);
       ro.disconnect();
+      io.disconnect();
       root.removeEventListener("pointermove", onPointerMove);
       root.removeEventListener("pointerenter", onPointerEnter);
       root.removeEventListener("pointerleave", onPointerLeave);
