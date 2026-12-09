@@ -9,11 +9,11 @@ type Finish = "ink" | "ash" | "cobalt" | "lime" | "glass"
 
 // The same five finishes as the keycap orb, drawn in CSS.
 const FINISH: Record<Finish, string> = {
-  ink: "bg-[#17181d] text-[#c9cdd9] border-white/10 shadow-[inset_0_-4px_0_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.08)]",
-  ash: "bg-[#b3b7c1] text-[#1c2352] border-white/40 shadow-[inset_0_-4px_0_rgba(0,0,0,0.25),inset_0_1px_0_rgba(255,255,255,0.6)]",
-  cobalt: "bg-[#2633d4] text-[#c8ceff] border-white/15 shadow-[inset_0_-4px_0_rgba(0,0,30,0.5),inset_0_1px_0_rgba(255,255,255,0.25)]",
-  lime: "bg-[#9aa53a] text-[#1b1e0e] border-white/25 shadow-[inset_0_-4px_0_rgba(0,0,0,0.3),inset_0_1px_0_rgba(255,255,255,0.35)]",
-  glass: "bg-[#a9bcff]/15 text-[#a9bcff] border-[#a9bcff]/40 backdrop-blur-sm shadow-[inset_0_-4px_0_rgba(31,48,255,0.25),inset_0_1px_0_rgba(255,255,255,0.3)]",
+  ink: "bg-[#201a17] text-[#f1e4d3] border-white/10 shadow-[inset_0_-4px_0_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.08)]",
+  ash: "bg-[#e7dccb] text-[#5a2a14] border-white/40 shadow-[inset_0_-4px_0_rgba(0,0,0,0.25),inset_0_1px_0_rgba(255,255,255,0.6)]",
+  cobalt: "bg-[#c4552b] text-[#fbe3d2] border-white/15 shadow-[inset_0_-4px_0_rgba(60,15,0,0.5),inset_0_1px_0_rgba(255,255,255,0.25)]",
+  lime: "bg-[#f2b33d] text-[#3b2205] border-white/25 shadow-[inset_0_-4px_0_rgba(0,0,0,0.3),inset_0_1px_0_rgba(255,255,255,0.35)]",
+  glass: "bg-[#ffd0b0]/15 text-[#ff8a50] border-[#ffd0b0]/40 backdrop-blur-sm shadow-[inset_0_-4px_0_rgba(255,90,31,0.25),inset_0_1px_0_rgba(255,255,255,0.3)]",
 }
 
 function Keycap({
@@ -90,7 +90,7 @@ const chapters: { key: string; finish: Finish; title: string; body: string[] }[]
     finish: "cobalt",
     title: "Building with motion and depth",
     body: [
-      "Lately I've been drawn to interfaces that feel physical: things you can drag, spin, press and play with. The orb on the home page of this site is a good example — a ball of mechanical keycaps rendered in raw WebGL, lit like a studio product shot, reacting to your pointer and your keyboard. It's a little indulgent, and that's the point. Play is one of the best ways to invite people into something.",
+      "Lately I've been drawn to interfaces that feel physical: things you can drag, spin, press and play with. The orb on the home page of this site is a good example — a ball of mechanical keycaps rendered in raw WebGL, glowing over an ember floor, reacting to your pointer and your keyboard. It's a little indulgent, and that's the point. Play is one of the best ways to invite people into something.",
       "Motion, when it's done well, isn't decoration. It explains. It shows where something came from and where it went, what you can interact with and what just changed. I'm interested in the space where animation, 3D graphics and everyday UI overlap — where a navigation bar can spring into place, a label can slide open, and a page can feel alive without ever getting in the way of the content.",
     ],
   },
@@ -116,14 +116,14 @@ const chapters: { key: string; finish: Finish; title: string; body: string[] }[]
 
 export default function BioPage() {
   return (
-    <main className="relative min-h-svh overflow-hidden bg-[#020206] text-[#c9cdd9]">
+    <main className="relative min-h-svh overflow-hidden bg-[#070302] text-[#e6d8c6]">
       {/* The floor glow and halo from the orb scene. */}
       <div
         aria-hidden="true"
         className="pointer-events-none fixed inset-0"
         style={{
           background:
-            "radial-gradient(70% 45% at 60% 110%, rgba(31,48,255,0.55) 0%, rgba(31,48,255,0.12) 45%, transparent 70%), radial-gradient(40% 30% at 50% 0%, rgba(31,48,255,0.12) 0%, transparent 70%)",
+            "radial-gradient(70% 45% at 60% 110%, rgba(255,90,31,0.5) 0%, rgba(255,90,31,0.1) 45%, transparent 70%), radial-gradient(40% 30% at 50% 0%, rgba(255,90,31,0.1) 0%, transparent 70%)",
         }}
       />
 
@@ -136,13 +136,13 @@ export default function BioPage() {
             <Keycap finish="glass">⌘</Keycap>
             <Keycap finish="lime">Esc</Keycap>
           </div>
-          <p className="mb-3 font-mono text-xs tracking-[0.3em] text-[#6f7cff] uppercase">
+          <p className="mb-3 font-mono text-xs tracking-[0.3em] text-[#ff7a3d] uppercase">
             Biography
           </p>
           <h1 className="text-4xl font-semibold tracking-tight text-white sm:text-6xl">
             Built one keystroke at a time.
           </h1>
-          <p className="mt-6 max-w-2xl text-lg leading-8 text-[#9aa0b4]">
+          <p className="mt-6 max-w-2xl text-lg leading-8 text-[#b3a493]">
             I&apos;m a developer who cares about the part of software people actually touch — interfaces that feel
             fast, clear and a little bit playful. This is the long version of how I got here, what I believe about
             the craft, and where I&apos;m headed next.
@@ -167,7 +167,7 @@ export default function BioPage() {
           ))}
         </div>
 
-        <footer className="mt-24 flex items-center gap-3 font-mono text-xs text-[#6b7086]">
+        <footer className="mt-24 flex items-center gap-3 font-mono text-xs text-[#86776a]">
           <Keycap finish="ink" className="h-8 min-w-8 text-xs">
             ↵
           </Keycap>
