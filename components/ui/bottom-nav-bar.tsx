@@ -18,7 +18,7 @@ import { cn } from "@/lib/utils";
 const navItems: { label: string; icon: typeof Home; href?: string }[] = [
   { label: "Home", icon: Home, href: "/" },
   { label: "Bio", icon: LineChart, href: "/bio" },
-  { label: "Transactions", icon: CreditCard },
+  { label: "Projects", icon: CreditCard, href: "/projects" },
   { label: "Messages", icon: MessageCircle },
   { label: "Rewards", icon: Trophy },
   { label: "Profile", icon: User },
