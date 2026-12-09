@@ -1,48 +1,15 @@
 import type { Metadata } from "next"
 
+import SpiderCrawler from "@/components/ui/spider-crawler"
+
 export const metadata: Metadata = {
   title: "Biography",
   description: "Who I am, how I got here, and what I build.",
 }
 
-type Finish = "ink" | "ash" | "cobalt" | "lime" | "glass"
-
-// The same five finishes as the keycap orb, drawn in CSS.
-const FINISH: Record<Finish, string> = {
-  ink: "bg-[#201a17] text-[#f1e4d3] border-white/10 shadow-[inset_0_-4px_0_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.08)]",
-  ash: "bg-[#e7dccb] text-[#5a2a14] border-white/40 shadow-[inset_0_-4px_0_rgba(0,0,0,0.25),inset_0_1px_0_rgba(255,255,255,0.6)]",
-  cobalt: "bg-[#c4552b] text-[#fbe3d2] border-white/15 shadow-[inset_0_-4px_0_rgba(60,15,0,0.5),inset_0_1px_0_rgba(255,255,255,0.25)]",
-  lime: "bg-[#f2b33d] text-[#3b2205] border-white/25 shadow-[inset_0_-4px_0_rgba(0,0,0,0.3),inset_0_1px_0_rgba(255,255,255,0.35)]",
-  glass: "bg-[#ffd0b0]/15 text-[#ff8a50] border-[#ffd0b0]/40 backdrop-blur-sm shadow-[inset_0_-4px_0_rgba(255,90,31,0.25),inset_0_1px_0_rgba(255,255,255,0.3)]",
-}
-
-function Keycap({
-  children,
-  finish = "ink",
-  className = "",
-}: {
-  children: React.ReactNode
-  finish?: Finish
-  className?: string
-}) {
-  return (
-    <span
-      className={
-        "inline-flex h-12 min-w-12 items-center justify-center rounded-lg border px-3 font-mono text-sm font-bold tracking-tight " +
-        FINISH[finish] +
-        " " +
-        className
-      }
-    >
-      {children}
-    </span>
-  )
-}
-
-const chapters: { key: string; finish: Finish; title: string; body: string[] }[] = [
+const chapters: { key: string; title: string; body: string[] }[] = [
   {
     key: "01",
-    finish: "cobalt",
     title: "The first keystroke",
     body: [
       "Every story about building things starts with a moment of curiosity, and mine started with a keyboard. Not a fancy one — a worn, beige, slightly sticky board with a spacebar that clacked louder than the rest. I didn't know what an operating system was, or what a browser did when you typed an address into it. I only knew that pressing keys made things happen on the screen, and that some combination of those keys could make the screen do something nobody had told it to do before.",
@@ -51,7 +18,6 @@ const chapters: { key: string; finish: Finish; title: string; body: string[] }[]
   },
   {
     key: "02",
-    finish: "ash",
     title: "Learning in the open",
     body: [
       "I never had one straight path into development. I learned the way a lot of people in this field learn: late nights, documentation tabs stacked twenty deep, forum threads from strangers who had hit the exact same error years before me. Every bug felt personal, and every fix felt like a small victory that nobody else would ever see. That's part of what I love about this work — the quiet satisfaction of something finally clicking into place.",
@@ -60,7 +26,6 @@ const chapters: { key: string; finish: Finish; title: string; body: string[] }[]
   },
   {
     key: "03",
-    finish: "ink",
     title: "Why the interface matters",
     body: [
       "Somewhere along the way I realised that the part of software I care about most is the part people actually touch. A system can be brilliant underneath, but if the interface feels cold or confusing, nobody gets to experience that brilliance. The front end is where engineering meets empathy. It's where a technical decision becomes a feeling — fast or sluggish, calm or chaotic, trustworthy or not.",
@@ -69,7 +34,6 @@ const chapters: { key: string; finish: Finish; title: string; body: string[] }[]
   },
   {
     key: "04",
-    finish: "glass",
     title: "Craft over noise",
     body: [
       "The web moves fast. Frameworks rise and fall, tools get rewritten, and there's always a new way to do the thing you just learned. I've learned not to chase every wave, but to understand the water underneath. The fundamentals — semantic markup, accessible patterns, performance budgets, clear state, honest naming — outlast every trend. When I pick up a new tool, I'm asking what problem it actually solves, not just how shiny it looks.",
@@ -78,7 +42,6 @@ const chapters: { key: string; finish: Finish; title: string; body: string[] }[]
   },
   {
     key: "05",
-    finish: "lime",
     title: "How I work",
     body: [
       "My process usually starts with questions rather than code. Who is this for? What do they need to do, and what's getting in their way? What does success look like when nobody is watching? Once I understand the shape of the problem, I sketch, prototype and test quickly, because the fastest way to find out whether an idea works is to put it in front of real eyes and real hands.",
@@ -87,7 +50,6 @@ const chapters: { key: string; finish: Finish; title: string; body: string[] }[]
   },
   {
     key: "06",
-    finish: "cobalt",
     title: "Building with motion and depth",
     body: [
       "Lately I've been drawn to interfaces that feel physical: things you can drag, spin, press and play with. The orb on the home page of this site is a good example — a ball of mechanical keycaps rendered in raw WebGL, glowing over an ember floor, reacting to your pointer and your keyboard. It's a little indulgent, and that's the point. Play is one of the best ways to invite people into something.",
@@ -96,7 +58,6 @@ const chapters: { key: string; finish: Finish; title: string; body: string[] }[]
   },
   {
     key: "07",
-    finish: "ash",
     title: "Outside the editor",
     body: [
       "When I'm not writing code, I'm usually still thinking about how things are made. I notice typography on shop signs, the click of good switches, the layout of a well-designed transit map, the way light falls across a desk late in the evening. Inspiration rarely comes from staring at the problem directly. It comes from paying attention to everything around it.",
@@ -105,7 +66,6 @@ const chapters: { key: string; finish: Finish; title: string; body: string[] }[]
   },
   {
     key: "08",
-    finish: "ink",
     title: "What comes next",
     body: [
       "This site is a work in progress, and so am I. Every project teaches me something new about code, about design, and about the people I'm building for. I'm still that kid opening the page source to see what's underneath — just with better tools, more patience, and a much nicer keyboard.",
@@ -127,15 +87,28 @@ export default function BioPage() {
         }}
       />
 
-      <div className="relative mx-auto max-w-3xl px-6 pt-32 pb-40">
+      {/* The spider walks on the biography below, looping through it. */}
+      <section aria-label="Spider animation" className="relative h-[78svh] min-h-[520px] w-full">
+        <SpiderCrawler
+          autopilot
+          captureScroll={false}
+          sections={chapters.map((c) => ({ title: c.title, items: c.body }))}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#070302] to-transparent"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#070302] to-transparent"
+        />
+        <p className="pointer-events-none absolute inset-x-0 bottom-6 text-center font-mono text-xs tracking-[0.25em] text-[#86776a] uppercase">
+          Move your cursor · click to spark · scroll for the story
+        </p>
+      </section>
+
+      <div className="relative mx-auto max-w-3xl px-6 pt-16 pb-40">
         <header className="mb-20">
-          <div className="mb-8 flex flex-wrap gap-2" aria-hidden="true">
-            <Keycap finish="cobalt">B</Keycap>
-            <Keycap finish="ink">I</Keycap>
-            <Keycap finish="ash">O</Keycap>
-            <Keycap finish="glass">⌘</Keycap>
-            <Keycap finish="lime">Esc</Keycap>
-          </div>
           <p className="mb-3 font-mono text-xs tracking-[0.3em] text-[#ff7a3d] uppercase">
             Biography
           </p>
@@ -153,7 +126,7 @@ export default function BioPage() {
           {chapters.map((c) => (
             <section key={c.key} aria-labelledby={"chapter-" + c.key}>
               <div className="mb-6 flex items-center gap-4">
-                <Keycap finish={c.finish}>{c.key}</Keycap>
+                <span className="font-mono text-sm font-bold text-[#ff7a3d]">{c.key}</span>
                 <h2 id={"chapter-" + c.key} className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">
                   {c.title}
                 </h2>
@@ -168,9 +141,6 @@ export default function BioPage() {
         </div>
 
         <footer className="mt-24 flex items-center gap-3 font-mono text-xs text-[#86776a]">
-          <Keycap finish="ink" className="h-8 min-w-8 text-xs">
-            ↵
-          </Keycap>
           Thanks for reading.
         </footer>
       </div>
