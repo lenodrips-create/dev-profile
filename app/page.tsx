@@ -7,7 +7,7 @@ export default function Home() {
     <main>
       <KeycapOrb />
       <DemoCustom />
-      <BottomNavBar stickyBottom />
+      <BottomNavBar className="fixed inset-x-0 top-4 mx-auto z-20 w-fit" />
     </main>
   )
 }
